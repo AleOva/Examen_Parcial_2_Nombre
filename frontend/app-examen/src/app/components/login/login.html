@@ -1,0 +1,27 @@
+<div style="max-width: 400px; margin: 10% auto; padding: 25px; border: 1px solid #ddd; border-radius: 8px; font-family: sans-serif; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+  <h2 style="text-align: center; color: #004488;">Universidad Da Vinci</h2>
+  <h4 style="text-align: center; color: #666;">Examen Parcial II</h4>
+  
+  <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+    <div style="margin-bottom: 15px;">
+      <label style="display: block; margin-bottom: 5px;">Usuario o Correo:</label>
+      <input type="text" name="usuario" [(ngModel)]="user.usuario" required 
+             style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+      <label style="display: block; margin-bottom: 5px;">Contraseña:</label>
+      <input type="password" name="password" [(ngModel)]="user.password" required 
+             style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+    </div>
+    
+    <button type="submit" [disabled]="!loginForm.valid" 
+            style="width: 100%; padding: 12px; background-color: #004488; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">
+      Entrar
+    </button>
+  </form>
+
+  <p *ngIf="errorMsg" style="color: #d9534f; text-align: center; font-weight: bold; margin-top: 20px; background: #f2dede; padding: 10px; border-radius: 4px;">
+    {{ errorMsg }}
+  </p>
+</div>

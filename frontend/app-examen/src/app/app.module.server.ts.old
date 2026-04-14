@@ -1,0 +1,14 @@
+import { NgModule } from '@angular/core';
+import { ServerModule } from '@angular/platform-server'; // <-- FALTA ESTE
+
+import { AppModule } from './app-module'; // <-- REVISA QUE EL NOMBRE SEA EXACTO A TU ARCHIVO
+import { AppComponent } from './app';
+
+@NgModule({
+  imports: [
+    AppModule,      // Aquí ya debería reconocerlo
+    ServerModule,   // Aquí también
+  ],
+  bootstrap: [AppComponent],
+})
+export class AppServerModule {}

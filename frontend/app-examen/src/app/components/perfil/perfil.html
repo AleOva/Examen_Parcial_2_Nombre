@@ -1,0 +1,41 @@
+<div style="max-width: 500px; margin: 30px auto; font-family: sans-serif; padding: 20px; border: 1px solid #eee; border-radius: 10px;">
+  <h3 style="color: #004488;">Módulo de Perfil - Universidad Da Vinci</h3>
+  
+  <form [formGroup]="perfilForm" (ngSubmit)="onSave()">
+    <div style="margin-bottom: 15px;">
+      <label style="display: block;">Nombre:</label>
+      <input formControlName="nombre" style="width: 100%; padding: 8px; border: 1px solid #ccc;">
+    </div>
+
+    <div style="margin-bottom: 15px;">
+      <label style="display: block;">Apellido:</label>
+      <input formControlName="apellido" style="width: 100%; padding: 8px; border: 1px solid #ccc;">
+    </div>
+
+    <div style="margin-bottom: 15px;">
+      <label style="display: block;">Edad:</label>
+      <input type="number" formControlName="edad" style="width: 100%; padding: 8px; border: 1px solid #ccc;">
+    </div>
+
+    <div style="margin-bottom: 15px;">
+      <label style="display: block;">Correo Electrónico:</label>
+      <input type="email" formControlName="correo" style="width: 100%; padding: 8px; border: 1px solid #ccc;">
+    </div>
+
+    <div style="margin-bottom: 15px;">
+      <label style="display: block;">Teléfono (8 dígitos):</label>
+      <input type="text" formControlName="telefono" placeholder="Ej. 12345678" style="width: 100%; padding: 8px; border: 1px solid #ccc;">
+    </div>
+
+    <button type="submit" 
+            style="width: 100%; padding: 10px; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer;">
+      Guardar Perfil
+    </button>
+  </form>
+
+  <div *ngIf="perfilForm.invalid && perfilForm.touched" style="color: #d9534f; margin-top: 15px; font-size: 0.9em;">
+    <p *ngIf="perfilForm.get('correo')?.errors?.['email']">* El correo debe tener un formato válido.</p>
+    <p *ngIf="perfilForm.get('telefono')?.errors?.['pattern']">* El teléfono debe ser de exactamente 8 dígitos.</p>
+    <p *ngIf="perfilForm.get('edad')?.errors?.['pattern']">* La edad debe ser un valor numérico.</p>
+  </div>
+</div>
